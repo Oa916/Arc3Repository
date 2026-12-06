@@ -17,7 +17,9 @@ public class Main {
     private final ArrayList<Combatant> orks = new ArrayList<>();
     private final ArrayList<Combatant> spaceMarines = new ArrayList<>();
     private final ArrayList<Combatant> guards = new ArrayList<>();
-
+    public Main() {
+        createRosterSublists();
+    }
     private String selectedFaction;
 
     private final JLabel selectionLabel =
@@ -59,6 +61,8 @@ public class Main {
         }
     }
 
+
+
     private void showGui() {
 
         JFrame frame = new JFrame("Faction Selection");
@@ -92,6 +96,9 @@ public class Main {
 
             ArrayList<Combatant> chosenRoster =
                     getFactionRoster(selectedFaction);
+
+            System.out.println("Selected faction: " + selectedFaction);
+            System.out.println("Combatants found: " + chosenRoster.size());
 
             selectionLabel.setText(
                     "Selected faction: " + selectedFaction
