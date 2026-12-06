@@ -3,6 +3,9 @@ import java.lang.reflect.Type;
 
 public class CombatantDeserializer implements JsonDeserializer<Combatant> {
 
+    // Create a plain Gson instance to avoid recursive calls to this deserializer
+    private final Gson plainGson = new Gson();
+
     @Override
     public Combatant deserialize(JsonElement json, Type typeOfT,
                                  JsonDeserializationContext context)
@@ -13,22 +16,22 @@ public class CombatantDeserializer implements JsonDeserializer<Combatant> {
 
         switch (type) {
             case "Boss Nob":
-                return context.deserialize(json, BossNob.class);
+                return plainGson.fromJson(json, BossNob.class);
 
             case "Boy":
-                return context.deserialize(json, Boy.class);
+                return plainGson.fromJson(json, Boy.class);
 
             case "Space Marine Lieutenant":
-                return context.deserialize(json, SpaceMarineLieutenant.class);
+                return plainGson.fromJson(json, SpaceMarineLieutenant.class);
 
             case "Space Marine":
-                return context.deserialize(json, SpaceMarine.class);
+                return plainGson.fromJson(json, SpaceMarine.class);
 
             case "Cadian Shock Trooper":
-                return context.deserialize(json, CadianShockTrooper.class);
+                return plainGson.fromJson(json, CadianShockTrooper.class);
 
             case "LemanRussBattleTank":
-                return context.deserialize(json, LemanRussBattleTank.class);
+                return plainGson.fromJson(json, LemanRussBattleTank.class);
 
             default:
                 throw new JsonParseException("Unknown combatant type: " + type);

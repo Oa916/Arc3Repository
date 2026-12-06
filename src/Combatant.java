@@ -1,44 +1,42 @@
 public abstract class Combatant {
     private String type;
-    private String Species;
-    private String Name;
-    private int Toughness;
-    private int Wounds;
-    private String Weapon;
-    private int WeaponStrength;
+    private String species;
+    private String name;
+    private int toughness;
+    private int wounds;
+    private String weapon;
+    private int weaponStrength;
 
-
-    public Combatant(String type,String Name, int Toughness, int Wounds, String Weapon, int WeaponStrength, String Species) {
+    public Combatant(String type, String name, int toughness, int wounds, String weapon, int weaponStrength, String species) {
         this.type = type;
-        this.Species = Species;
-        this.Name = Name;
-        this.Toughness = Toughness;
-        this.Wounds = Wounds;
-        this.Weapon = Weapon;
-        this.WeaponStrength = WeaponStrength;
-
+        this.species = species;
+        this.name = name;
+        this.toughness = toughness;
+        this.wounds = wounds;
+        this.weapon = weapon;
+        this.weaponStrength = weaponStrength;
     }
-    public String getType() {return type;}
-    public String getName() {return Name;}
-    public int getToughness() {return Toughness;}
-    public int getWounds() {return Wounds;}
-    public String getWeapon() {return Weapon;}
-    public int getWeaponStrength() {return  WeaponStrength;}
-    public String getSpecies() {return Species;}
 
-    public abstract void Attack(Combatant Target);
+    public String getType() { return type; }
+    public String getName() { return name; }
+    public int getToughness() { return toughness; }
+    public int getWounds() { return wounds; }
+    public String getWeapon() { return weapon; }
+    public int getWeaponStrength() { return weaponStrength; }
+    public String getSpecies() { return species; }
+
+    public abstract void Attack(Combatant target);
 
     public interface MeleeAttack {
-        void UseSpecialMelee(Combatant Target);
+        void UseSpecialMelee(Combatant target);
     }
 
+    @Override
     public String toString() {
-        return "TYPE: " + type + "Name: "  + Name + " Toughness: " + Toughness + " Wounds: " + Wounds + " Weapon: " + Weapon +  " Weapon Strength: " + WeaponStrength + " Species: " + Species;
+        return "TYPE: " + type + " Name: " + name + " Toughness: " + toughness + " Wounds: " + wounds + " Weapon: " + weapon + " Weapon Strength: " + weaponStrength + " Species: " + species;
     }
 
     public String toCsv() {
-        return this.getClass().getSimpleName() +"," + getName() + "," + getToughness() + "," + getWounds() + "," + getWeapon() + "," + getWeaponStrength() + "," + getSpecies();
+        return this.getClass().getSimpleName() + "," + getName() + "," + getToughness() + "," + getWounds() + "," + getWeapon() + "," + getWeaponStrength() + "," + getSpecies();
     }
-
 }
-
