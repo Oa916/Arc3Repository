@@ -1,3 +1,4 @@
+import javax.smartcardio.Card;
 import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
@@ -21,6 +22,8 @@ public class Main {
         createRosterSublists();
     }
     private String selectedFaction;
+
+    private final JTextArea loreDisplay = new JTextArea(10,30);
 
     private final JLabel selectionLabel =
             new JLabel("No faction selected");
@@ -68,8 +71,17 @@ public class Main {
         JFrame frame = new JFrame("Faction Selection");
 
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setSize(450, 320);
+        frame.setSize(500, 380);
         frame.setLocationRelativeTo(null);
+
+        CardLayout cardLayout = new CardLayout();
+        JPanel containerPanel = new JPanel(cardLayout);
+
+        JPanel selectionPanel = new JPanel(new GridBagLayout());
+        GridBagConstraints gridBagConstraints = new GridBagConstraints();
+        gridBagConstraints.insets = new Insets(10, 10, 10, 10);
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
 
         JLabel prompt = new JLabel("Choose your faction:");
 
@@ -79,65 +91,45 @@ public class Main {
                 "Guards"
         };
 
-        JComboBox<String> factionPicker =
-                new JComboBox<>(factions);
+        JComboBox<String> factionPicker = new JComboBox<>(factions);
 
-        JButton selectButton =
-                new JButton("Select Faction");
+        JButton selectButton = new JButton("Select Faction");
 
-        rosterDisplay.setEditable(false);
-        rosterDisplay.setLineWrap(true);
-        rosterDisplay.setWrapStyleWord(true);
+       selectionPanel.add(prompt, gridBagConstraints);
+       gridBagConstraints.gridy = 1;
+       selectionPanel.add(factionPicker, gridBagConstraints);
+       gridBagConstraints.gridx =2;
+       selectionPanel.add(selectButton, gridBagConstraints);
+
+        JPanel lorePanel = new JPanel(new BorderLayout(10,10));
+        lorePanel.setBorder(BorderFactory.createEmptyBorder(15,15,15,15));
+
+        loreDisplay.setEditable(false);
+        loreDisplay.setLineWrap(true);
+        loreDisplay.setWrapStyleWord(true);
+        JScrollPane scrollPane = new JScrollPane(loreDisplay);
+
+        JButton backButton = new JButton("Back/Repick");
+        JButton confirmButton = new JButton("Confirm");
+
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        buttonPanel.add(backButton);
+        buttonPanel.add(confirmButton);
+
+        lorePanel.add(new JLabel("Faction Overview and roster:"),BorderLayout.NORTH);
+        lorePanel.add(scrollPane, BorderLayout.CENTER);
+        lorePanel.add(buttonPanel, BorderLayout.SOUTH);
+
+        containerPanel.add(selectionPanel, "SELECTION");
+        containerPanel.add(lorePanel, "FACTION LORE");
 
         selectButton.addActionListener(event -> {
+            selectedFaction = (String) factionPicker.getSelectedItem();
+            ArrayList<Combatant> chosenRoster = getFactionRoster(selectedFaction);
 
-            selectedFaction =
-                    (String) factionPicker.getSelectedItem();
 
-            ArrayList<Combatant> chosenRoster =
-                    getFactionRoster(selectedFaction);
 
-            System.out.println("Selected faction: " + selectedFaction);
-            System.out.println("Combatants found: " + chosenRoster.size());
-
-            selectionLabel.setText(
-                    "Selected faction: " + selectedFaction
-            );
-
-            rosterDisplay.setText(
-                    "Members in this faction:\n\n"
-            );
-
-            for (Combatant combatant : chosenRoster) {
-                rosterDisplay.append(
-                        "• " + combatant.getName() + "\n"
-                );
-            }
         });
-
-        JPanel topPanel =
-                new JPanel(new FlowLayout(FlowLayout.LEFT));
-
-        topPanel.add(prompt);
-        topPanel.add(factionPicker);
-        topPanel.add(selectButton);
-
-        JPanel content =
-                new JPanel(new BorderLayout(10, 10));
-
-        content.setBorder(
-                BorderFactory.createEmptyBorder(15, 15, 15, 15)
-        );
-
-        content.add(topPanel, BorderLayout.NORTH);
-        content.add(
-                new JScrollPane(rosterDisplay),
-                BorderLayout.CENTER
-        );
-        content.add(selectionLabel, BorderLayout.SOUTH);
-
-        frame.setContentPane(content);
-        frame.setVisible(true);
     }
 
     private ArrayList<Combatant> getFactionRoster(String faction) {
